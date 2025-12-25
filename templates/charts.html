@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% set title = "TUKDS - Grafikler" %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="content-card p-4">
+  <h2 class="h5 fw-bold text-success mb-3">Görsel Analizler</h2>
+
+  {% if (mcda_chart_labels and mcda_chart_data) or (ml_chart_labels and ml_chart_data) %}
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h6 class="mb-2">MCDA – İlk 5 Ürün</h6>
+        <canvas id="mcdaPie"></canvas>
+      </div>
+      <div class="col-md-6">
+        <h6 class="mb-2">Random Forest – İlk 5 Ürün</h6>
+        <canvas id="mlBar"></canvas>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">Henüz grafik verisi yok. Önce Form sayfasından tahmin yap.</div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const mcdaLabels = JSON.parse('{{ mcda_chart_labels | tojson | safe }}');
+  const mcdaData   = JSON.parse('{{ mcda_chart_data   | tojson | safe }}');
+  const mlLabels   = JSON.parse('{{ ml_chart_labels   | tojson | safe }}');
+  const mlData     = JSON.parse('{{ ml_chart_data     | tojson | safe }}');
+
+  const mcdaCanvas = document.getElementById('mcdaPie');
+  if (mcdaCanvas && mcdaLabels.length > 0) {
+    new Chart(mcdaCanvas, {
+      type: 'pie',
+      data: { labels: mcdaLabels, datasets: [{ data: mcdaData }] }
+    });
+  }
+
+  const mlCanvas = document.getElementById('mlBar');
+  if (mlCanvas && mlLabels.length > 0) {
+    new Chart(mlCanvas, {
+      type: 'bar',
+      data: { labels: mlLabels, datasets: [{ data: mlData }] },
+      options: { scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+  }
+</script>
+
+{% endblock %}

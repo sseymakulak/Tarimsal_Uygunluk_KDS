@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% set title = "TUKDS - Giriş/Form" %}
+
+{% block content %}
+<div class="form-shell">
+  <div class="form-card">
+    <div class="row g-0">
+
+      <!-- SOL PANEL -->
+      <div class="col-md-5 left-panel">
+        <h1>Tarımsal Uygunluk<br>Karar Destek Sistemi<br>(TUKDS)</h1>
+
+        <p>
+          Bu projenin amacı, bir bölgedeki toprak ve iklim parametrelerine göre hangi tarım ürünlerinin
+          yetişmeye daha uygun olduğunu belirlemek ve kullanıcıya en uygun ürün önerisini sunmaktır.
+          Sistem aşağıdaki verileri analiz eder:
+        </p>
+
+        <ul>
+          <li>Toprak besin değerleri: <b>N (Azot), P (Fosfor), K (Potasyum)</b></li>
+          <li><b>Sıcaklık</b></li>
+          <li><b>Nem</b></li>
+          <li><b>pH</b></li>
+          <li><b>Yağış miktarı</b></li>
+        </ul>
+
+        <div class="mt-3">
+          <div class="fw-semibold mb-1">Karar Soruları:</div>
+          <ul>
+            <li>Bu bölgede hangi ürünler yetiştirilmeli?</li>
+            <li>Toprak ve iklim koşulları yeterli mi?</li>
+          </ul>
+        </div>
+
+        <div class="mt-3">
+          <div class="fw-semibold mb-2">Kullanılan Yöntemler:</div>
+          <div class="tag-row">
+            <span class="tag">AHP</span>
+            <span class="tag">TOPSIS</span>
+            <span class="tag">Fuzzy Mantık</span>
+            <span class="tag">Random Forest</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAĞ PANEL -->
+      <div class="col-md-7 right-panel">
+        <div class="right-title">Girdi Değerleri</div>
+        <div class="right-subtitle">
+          Lütfen toprak ve iklim parametrelerini doldurun. Tüm alanlar sayısal olmalıdır.
+        </div>
+
+        <!-- Flash mesajlar -->
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert alert-warning rounded-3 py-2" role="alert">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('predict') }}" method="post">
+          <div class="row g-3">
+
+            <div class="col-md-4">
+              <label class="form-label green-label">Azot (N)</label>
+              <input type="text" class="form-control soft-input" name="N" placeholder="örn. 90">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label green-label">Fosfor (P)</label>
+              <input type="text" class="form-control soft-input" name="P" placeholder="örn. 40">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label green-label">Potasyum (K)</label>
+              <input type="text" class="form-control soft-input" name="K" placeholder="örn. 40">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label green-label">Sıcaklık (°C)</label>
+              <input type="text" class="form-control soft-input" name="temperature" placeholder="örn. 25">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label green-label">Nem (%)</label>
+              <input type="text" class="form-control soft-input" name="humidity" placeholder="örn. 70">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label green-label">pH</label>
+              <input type="text" class="form-control soft-input" name="ph" placeholder="örn. 6.5">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label green-label">Yağış (mm)</label>
+              <input type="text" class="form-control soft-input" name="rainfall" placeholder="örn. 200">
+            </div>
+          </div>
+
+          <div class="bottom-row">
+            <div class="bottom-note">
+              Tüm girdiler, modelde normalize edilip <b>AHP + TOPSIS</b> ve <b>Random Forest</b> ile değerlendirilir.
+            </div>
+
+            <button type="submit" class="btn btn-green-pill">
+              Tahmin Yap
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

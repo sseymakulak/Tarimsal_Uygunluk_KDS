@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+{% set title = "TUKDS - MCDA Sonucu" %}
+
+{% block content %}
+<div class="content-card p-4">
+  <h2 class="h5 fw-bold text-success mb-2">MCDA (AHP + TOPSIS + Fuzzy) Sonuçları</h2>
+
+  {% if mcda_best %}
+    <!-- ÖNERİLEN ÜRÜN (BÜYÜK GÖRSEL + İSİM) -->
+    <div class="d-flex align-items-center gap-3 mb-3">
+      {% if crop_images.get(mcda_best) %}
+        <img class="crop-img-main"
+             src="{{ url_for('static', filename=crop_images[mcda_best]) }}"
+             alt="{{ mcda_best }}">
+      {% endif %}
+
+      <div>
+        <div class="text-muted">MCDA'ya göre en uygun ürün</div>
+        <div class="fs-4 fw-bold">
+          {{ mcda_best }}
+          {% if crop_tr_names.get(mcda_best) %} ({{ crop_tr_names[mcda_best] }}) {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">Henüz hesaplama yapılmadı. Önce Form sayfasından tahmin yap.</div>
+  {% endif %}
+
+  {% if mcda_scores %}
+    <div class="table-responsive">
+      <table class="table table-sm table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>TOPSIS Skoru</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for crop, score in mcda_scores %}
+            <tr>
+              <td>
+                {% if crop_images.get(crop) %}
+                  <img class="crop-img"
+                       src="{{ url_for('static', filename=crop_images[crop]) }}"
+                       alt="{{ crop }}">
+                {% endif %}
+                {{ crop }}
+                {% if crop_tr_names.get(crop) %} ({{ crop_tr_names[crop] }}) {% endif %}
+              </td>
+              <td>{{ "%.4f"|format(score) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-muted small mb-0">
+      * Skor 1’e yaklaştıkça ürün, ideal kriterlere daha yakındır.
+    </p>
+  {% endif %}
+</div>
+{% endblock %}

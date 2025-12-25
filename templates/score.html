@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+{% set title = "TUKDS - Skor Sonucu" %}
+
+{% block content %}
+<div class="content-card p-4">
+  <h2 class="h5 fw-bold text-success mb-3">Skor / Genel Sonuç</h2>
+
+  {% if final_decision %}
+    <!-- GENEL ÖNERİ (GÖRSEL + BOŞLUK) -->
+    <div class="d-flex align-items-center gap-4 mb-4">
+      {% if final_crop_code and crop_images.get(final_crop_code) %}
+        <img class="crop-img-main"
+             src="{{ url_for('static', filename=crop_images[final_crop_code]) }}"
+             alt="{{ final_crop_code }}">
+      {% endif %}
+
+      <div>
+        <div class="text-muted mb-1">Genel Önerilen Ürün:</div>
+        <div class="fs-2 fw-bold lh-1">{{ final_decision }}</div>
+
+        {% if final_crop_code and crop_tr_names.get(final_crop_code) %}
+          <div class="fs-5 text-muted">{{ crop_tr_names[final_crop_code] }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- MCDA & RF EN İYİ (YAN YANA KARTLAR) -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="border rounded-3 p-3 bg-light h-100">
+          <div class="text-muted small mb-1">MCDA En Uygun</div>
+
+          {% if mcda_best %}
+            <div class="d-flex align-items-center gap-3">
+              {% if crop_images.get(mcda_best) %}
+                <img class="crop-img"
+                     src="{{ url_for('static', filename=crop_images[mcda_best]) }}"
+                     alt="{{ mcda_best }}">
+              {% endif %}
+
+              <div>
+                <div class="fw-bold">
+                  {{ mcda_best }}
+                  {% if crop_tr_names.get(mcda_best) %} ({{ crop_tr_names[mcda_best] }}) {% endif %}
+                </div>
+
+                {% if mcda_scores %}
+                  {# mcda_scores zaten sıralı geliyor: ilk eleman en yüksek #}
+                  <div class="text-muted small">
+                    Skor: {{ "%.4f"|format(mcda_scores[0][1]) }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <div class="text-muted">Veri yok</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="border rounded-3 p-3 bg-light h-100">
+          <div class="text-muted small mb-1">Random Forest En Olası</div>
+
+          {% if ml_best %}
+            <div class="d-flex align-items-center gap-3">
+              {% if crop_images.get(ml_best) %}
+                <img class="crop-img"
+                     src="{{ url_for('static', filename=crop_images[ml_best]) }}"
+                     alt="{{ ml_best }}">
+              {% endif %}
+
+              <div>
+                <div class="fw-bold">
+                  {{ ml_best }}
+                  {% if crop_tr_names.get(ml_best) %} ({{ crop_tr_names[ml_best] }}) {% endif %}
+                </div>
+
+                {% if ml_probs %}
+                  <div class="text-muted small">
+                    Olasılık: {{ "%.2f"|format(ml_probs[0][1] * 100) }}%
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <div class="text-muted">Veri yok</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="alert alert-info">Henüz hesaplama yapılmadı. Önce Form sayfasından tahmin yap.</div>
+  {% endif %}
+
+  {% if rf_metrics %}
+    <hr>
+    <h6 class="fw-semibold text-success">Random Forest Performans Özeti (Test)</h6>
+    <table class="table table-sm table-bordered text-center">
+      <tbody>
+        <tr><td>Accuracy</td><td>{{ "%.4f"|format(rf_metrics['accuracy']) }}</td></tr>
+        <tr><td>Precision</td><td>{{ "%.4f"|format(rf_metrics['precision']) }}</td></tr>
+        <tr><td>Recall</td><td>{{ "%.4f"|format(rf_metrics['recall']) }}</td></tr>
+        <tr><td>F1</td><td>{{ "%.4f"|format(rf_metrics['f1']) }}</td></tr>
+        <tr><td>Sınıf sayısı</td><td>{{ rf_metrics['n_classes'] }}</td></tr>
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% if input_values %}
+    <hr>
+    <h6 class="fw-semibold text-success">Girdi Parametreleri</h6>
+    <div>
+      <span class="pill">N: {{ input_values.N }}</span>
+      <span class="pill">P: {{ input_values.P }}</span>
+      <span class="pill">K: {{ input_values.K }}</span>
+      <span class="pill">Sıcaklık: {{ input_values.temperature }} °C</span>
+      <span class="pill">Nem: {{ input_values.humidity }} %</span>
+      <span class="pill">pH: {{ input_values.ph }}</span>
+      <span class="pill">Yağış: {{ input_values.rainfall }} mm</span>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

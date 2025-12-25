@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% set title = "TUKDS - Anasayfa" %}
+
+{% block content %}
+<div class="content-card p-4">
+
+  <h2 class="h4 fw-bold text-success mb-2">
+    Tarımsal Uygunluk Karar Destek Sistemi (TUKDS)
+  </h2>
+
+  <p class="text-muted mb-4">
+    Bu sistem, kullanıcıdan alınan toprak ve iklim parametrelerine göre
+    tarımsal üretime en uygun ürünleri belirlemek amacıyla geliştirilmiştir.
+    Karar süreci hem <b>çok kriterli karar verme (MCDA)</b> hem de
+    <b>makine öğrenmesi</b> yaklaşımları ile desteklenmektedir.
+  </p>
+
+  <!-- ÖZET KARTLAR -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="border rounded-3 p-3 text-center bg-light stat-card">
+
+        <div class="fw-bold fs-4 text-success">22</div>
+        <div class="small text-muted">Toplam Ürün</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="border rounded-3 p-3 text-center bg-light stat-card">
+
+        <div class="fw-bold fs-4 text-success">7</div>
+        <div class="small text-muted">Girdi Parametresi</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="border rounded-3 p-3 text-center bg-light stat-card">
+
+        <div class="fw-bold fs-4 text-success">4</div>
+        <div class="small text-muted">Karar Yöntemi</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="border rounded-3 p-3 text-center bg-light stat-card">
+
+        <div class="fw-bold fs-4 text-success">2200+</div>
+        <div class="small text-muted">Eğitim Verisi</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PARAMETRELER -->
+  <div class="mb-4">
+    <h6 class="fw-semibold text-success">Kullanılan Girdi Parametreleri</h6>
+    <ul class="text-muted mb-0">
+      <li>Toprak besin değerleri: <b>Azot (N), Fosfor (P), Potasyum (K)</b></li>
+      <li>Sıcaklık (°C)</li>
+      <li>Nem (%)</li>
+      <li>Toprak pH değeri</li>
+      <li>Yağış miktarı (mm)</li>
+    </ul>
+  </div>
+
+  <!-- YÖNTEMLER -->
+  <div class="mb-4">
+    <h6 class="fw-semibold text-success">Kullanılan Yöntemler</h6>
+    <ul class="text-muted mb-0">
+      <li><b>AHP</b> – Kriter ağırlıklarının belirlenmesi</li>
+      <li><b>TOPSIS</b> – Alternatif ürünlerin sıralanması</li>
+      <li><b>Fuzzy Mantık</b> – Belirsizliklerin modellenmesi</li>
+      <li><b>Random Forest</b> – Makine öğrenmesi tabanlı ürün tahmini</li>
+    </ul>
+  </div>
+
+  <!-- NASIL KULLANILIR -->
+  <div>
+    <h6 class="fw-semibold text-success">Sistem Nasıl Kullanılır?</h6>
+    <ol class="text-muted mb-0">
+      <li><b>Giriş / Form</b> sayfasına gidilir.</li>
+      <li>Toprak ve iklim parametreleri girilir.</li>
+      <li><b>Tahmin Yap</b> butonuna basılır.</li>
+      <li>Sonuçlar menüden ayrı ayrı incelenir.</li>
+    </ol>
+  </div>
+
+</div>
+{% endblock %}
